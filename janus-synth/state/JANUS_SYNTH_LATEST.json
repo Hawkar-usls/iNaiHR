@@ -2,142 +2,12 @@
   "attention": {
     "attention_weight_is_evidence_weight": false,
     "focus_age": 1,
-    "focus_key": "pivot:surface:other",
+    "focus_key": "path:registry/physics",
     "no_fixed_hypothesis_center": true,
     "policy": "MIGRATING_FOCUS_WITH_REPLAY_FATIGUE_AND_LINEAGE_DIVERSITY"
   },
   "candidate_count": 128,
   "candidates": [
-    {
-      "attention_score": 23.0,
-      "authority": {
-        "automatic_promotion": false,
-        "causal": false,
-        "mutation": false,
-        "proof": false,
-        "truth": false
-      },
-      "created_at": "2026-11-16T06:47:58.028399+00:00",
-      "depth": 1,
-      "focus_key": "pivot:surface:other",
-      "id": "syn:b54d8217cdf9b000d788",
-      "kind": "SEMANTIC_CANDIDATE",
-      "label": "S1 · [JANUS CHAT] /qwen CPU model verification / issue 39 ebb682cd3eea7b11 ↔ janus.model.reflection_proposal.v",
-      "meaning": {
-        "boundaries": [
-          "SYNTHESIS != TRUTH",
-          "ATTENTION_WEIGHT != EVIDENCE_WEIGHT",
-          "GRAPH_DENSITY != EVIDENCE",
-          "CANDIDATE_EDGE != CAUSAL_EDGE",
-          "NO TARGET-LOCAL VERIFY => NO VERIFIED FIX"
-        ],
-        "evidence": {
-          "independent_replication_established": false,
-          "registry_source_commit": "a94bc6df76dcda62a665b4b351dd56e63bf17fcb",
-          "source_records": [
-            {
-              "id": "obj:3be108df4d7aa1d5ba17",
-              "lineage_key": "ISSUE-39-EBB682CD3EEA7B11",
-              "path": "data/JANUS-NEURAL-LINK/events/issue-39-ebb682cd3eea7b11.json",
-              "sha256": "47cc7a5058b6aa18df1017f52dd1d13efd2f8fd0dea73b723a6edd2feed4f561",
-              "status": "open"
-            },
-            {
-              "id": "obj:e113f0db26bdaf8f352c",
-              "lineage_key": "REFLECTION-JNR-A98842D4C1E5C08E71C371A4",
-              "path": "EYE/generated/native_model_reflections/reflection-jnr-a98842d4c1e5c08e71c371a4.json",
-              "sha256": "3db971340f0bfe739803dc3a5086578a421f8f5b99d82eedb42fdeaf4275680b",
-              "status": "UNVERIFIED_MODEL_REFLECTION"
-            }
-          ]
-        },
-        "lineage": {
-          "prior_candidate_id": null,
-          "source_ids": [
-            "obj:3be108df4d7aa1d5ba17",
-            "obj:e113f0db26bdaf8f352c"
-          ]
-        },
-        "mechanism": "Existing relation-machine: SOURCE_A -> Other / cross-project -> SOURCE_B. The synthesis proposes a bridge over that already observed topology, not a new fact.",
-        "next_steps": [
-          "Search for a counterexample to the proposed bridge.",
-          "Seek an independent source or target-local verifier before promotion.",
-          "If repeated without new evidence, fatigue this motif rather than increase confidence."
-        ],
-        "purpose": "Explore a candidate joint meaning that becomes visible only when [JANUS CHAT] /qwen CPU model verification / issue 39 ebb682cd3eea7b11 and janus.model.reflection_proposal.v1 / reflection jnr a98842d4c1e5c08e71c3 are considered together."
-      },
-      "pivot": {
-        "id": "surface:other",
-        "label": "Other / cross-project"
-      },
-      "signature": "5442a81436e35cb9cb222443086e01fa0cc0b44a4890a7a1f0905cbc7e73a75c",
-      "status": "CANDIDATE_AWAITING_CORROBORATION"
-    },
-    {
-      "attention_score": 28.0,
-      "authority": {
-        "automatic_promotion": false,
-        "causal": false,
-        "mutation": false,
-        "proof": false,
-        "truth": false
-      },
-      "created_at": "2026-11-16T19:41:50.293906+00:00",
-      "depth": 1,
-      "focus_key": "lineage:43863719261-1",
-      "id": "syn:966d2fa9183cd5d5f04e",
-      "kind": "SEMANTIC_CANDIDATE",
-      "label": "S1 · janus.external_witness.transitions.v1 / 43863719261 1 ↔ janus.external_witness.import_receipt.v1 / 438637",
-      "meaning": {
-        "boundaries": [
-          "SYNTHESIS != TRUTH",
-          "ATTENTION_WEIGHT != EVIDENCE_WEIGHT",
-          "GRAPH_DENSITY != EVIDENCE",
-          "CANDIDATE_EDGE != CAUSAL_EDGE",
-          "NO TARGET-LOCAL VERIFY => NO VERIFIED FIX"
-        ],
-        "evidence": {
-          "independent_replication_established": false,
-          "registry_source_commit": "88bf8a52f3a88566cb33ef752f51ed9f099e6733",
-          "source_records": [
-            {
-              "id": "obj:77f4e7bf2e9a1933a5bf",
-              "lineage_key": "43863719261-1",
-              "path": "data/witness_importer/transitions/2026-11-16/43863719261-1.json",
-              "sha256": "fd733d288b2396eb73b7a9ee33a77078f452c115651f2ce92105c20a0eb8c2a9",
-              "status": "SCHEDULE_SILENCE"
-            },
-            {
-              "id": "obj:440b0ce45ebf43874674",
-              "lineage_key": "43863719261-1",
-              "path": "data/witness_importer/observations/2026-11-16/43863719261-1.json",
-              "sha256": "39562f8fe5c7b1577b69f3945321ac707703dfa81ac3e24b7a81e3d435ea23ca",
-              "status": "SCHEDULE_SILENCE"
-            }
-          ]
-        },
-        "lineage": {
-          "prior_candidate_id": null,
-          "source_ids": [
-            "obj:77f4e7bf2e9a1933a5bf",
-            "obj:440b0ce45ebf43874674"
-          ]
-        },
-        "mechanism": "Existing relation-machine: SOURCE_A -> Other / cross-project -> SOURCE_B. The synthesis proposes a bridge over that already observed topology, not a new fact.",
-        "next_steps": [
-          "Search for a counterexample to the proposed bridge.",
-          "Seek an independent source or target-local verifier before promotion.",
-          "If repeated without new evidence, fatigue this motif rather than increase confidence."
-        ],
-        "purpose": "Explore a candidate joint meaning that becomes visible only when janus.external_witness.transitions.v1 / 43863719261 1 and janus.external_witness.import_receipt.v1 / 43863719261 1 are considered together."
-      },
-      "pivot": {
-        "id": "surface:other",
-        "label": "Other / cross-project"
-      },
-      "signature": "da979bff7f968fdd1f004e1af02dbcb671f5d9c3e8b2d588bf97980cd3c462a9",
-      "status": "CANDIDATE_AWAITING_CORROBORATION"
-    },
     {
       "attention_score": 27.0,
       "authority": {
@@ -8327,13 +8197,143 @@
       },
       "signature": "e0d1fe01132db9c95b8c18d90234b3120e93368a96236c9a77a0a9c0c5ee3a83",
       "status": "CANDIDATE_AWAITING_CORROBORATION"
+    },
+    {
+      "attention_score": 26.0,
+      "authority": {
+        "automatic_promotion": false,
+        "causal": false,
+        "mutation": false,
+        "proof": false,
+        "truth": false
+      },
+      "created_at": "2026-11-30T00:28:07.160390+00:00",
+      "depth": 2,
+      "focus_key": "path:registry/physics",
+      "id": "syn:07e95098b91beeccb893",
+      "kind": "SEMANTIC_CANDIDATE",
+      "label": "S2 · JANUS-R4B10B1-REPLAY-AUDIT / JANUS SINGULARITY GPT R4B10B1 RESULT 2 ↔ JANUS-SINGULARITY-GPT-R4B7-RESULT /",
+      "meaning": {
+        "boundaries": [
+          "SYNTHESIS != TRUTH",
+          "ATTENTION_WEIGHT != EVIDENCE_WEIGHT",
+          "GRAPH_DENSITY != EVIDENCE",
+          "CANDIDATE_EDGE != CAUSAL_EDGE",
+          "NO TARGET-LOCAL VERIFY => NO VERIFIED FIX"
+        ],
+        "evidence": {
+          "independent_replication_established": false,
+          "registry_source_commit": "31e4b49285bafd9d7f088a27a7c340dc65bc6076",
+          "source_records": [
+            {
+              "id": "obj:23fe298f03873dccfaa8",
+              "lineage_key": "JANUS-SINGULARITY-GPT-R4B10B1-RESULT",
+              "path": "registry/physics/JANUS_SINGULARITY_GPT_R4B10B1_RESULT_2026-11-27.json",
+              "sha256": "24257c0a6459e62f69581d0e9d2f86bb01e0bad5cb2629890223e6c1c8e3e643",
+              "status": "ENGINEERING_PASS__INPUT_IDENTITY_FAIL__REPLAY_MISMATCH_HOLD"
+            },
+            {
+              "id": "obj:c445dfbe738e0cf5b2de",
+              "lineage_key": "JANUS-SINGULARITY-GPT-R4B7-RESULT",
+              "path": "registry/physics/JANUS_SINGULARITY_GPT_R4B7_RESULT_2026-11-27.json",
+              "sha256": "8c74d29e17a2d41457ec94b0d18f8592390315806ce1a86b2db48180d54e5afb",
+              "status": "ENGINEERING_PASS__RETROSPECTIVE_JOINT_ESTIMATOR_CONDITIONAL_PASS__EARLY_FORECAS…"
+            }
+          ]
+        },
+        "lineage": {
+          "prior_candidate_id": "syn:02d46a4126471d8c433f",
+          "source_ids": [
+            "obj:23fe298f03873dccfaa8",
+            "obj:c445dfbe738e0cf5b2de"
+          ]
+        },
+        "mechanism": "Existing relation-machine: SOURCE_A -> Other / cross-project -> SOURCE_B. The synthesis proposes a bridge over that already observed topology, not a new fact.",
+        "next_steps": [
+          "Search for a counterexample to the proposed bridge.",
+          "Seek an independent source or target-local verifier before promotion.",
+          "If repeated without new evidence, fatigue this motif rather than increase confidence."
+        ],
+        "purpose": "Explore a candidate joint meaning that becomes visible only when JANUS-R4B10B1-REPLAY-AUDIT / JANUS SINGULARITY GPT R4B10B1 RESULT 2 and JANUS-SINGULARITY-GPT-R4B7-RESULT / JANUS SINGULARITY GPT R4B7 RESULT 20 are considered together."
+      },
+      "pivot": {
+        "id": "surface:other",
+        "label": "Other / cross-project"
+      },
+      "signature": "3d1e72454607eefee78342b473ea8e3bf263b811733cf7ae6f82b73cff1882f6",
+      "status": "CANDIDATE_AWAITING_CORROBORATION"
+    },
+    {
+      "attention_score": 21.0,
+      "authority": {
+        "automatic_promotion": false,
+        "causal": false,
+        "mutation": false,
+        "proof": false,
+        "truth": false
+      },
+      "created_at": "2026-11-30T00:28:07.160662+00:00",
+      "depth": 4,
+      "focus_key": "pivot:surface:other",
+      "id": "syn:103dabab75e6b998aed3",
+      "kind": "SEMANTIC_CANDIDATE",
+      "label": "S4 · JANUS-EYE-R3-RECEIPT / EYE R3 RECEIPT ↔ janus.eye.trump_routing_index.v1 / EYE TRUMP ROUTING INDEX",
+      "meaning": {
+        "boundaries": [
+          "SYNTHESIS != TRUTH",
+          "ATTENTION_WEIGHT != EVIDENCE_WEIGHT",
+          "GRAPH_DENSITY != EVIDENCE",
+          "CANDIDATE_EDGE != CAUSAL_EDGE",
+          "NO TARGET-LOCAL VERIFY => NO VERIFIED FIX"
+        ],
+        "evidence": {
+          "independent_replication_established": false,
+          "registry_source_commit": "31e4b49285bafd9d7f088a27a7c340dc65bc6076",
+          "source_records": [
+            {
+              "id": "obj:d816349e6c74f0e8fa16",
+              "lineage_key": "EYE-R3-RECEIPT",
+              "path": "EYE/r3/generated/EYE-R3-RECEIPT.json",
+              "sha256": "ba234238f51bf27bb995861f9f35ae0db81e006125d31511d5a9ae4bbd2c186b",
+              "status": "PASS"
+            },
+            {
+              "id": "obj:7232b2236989756efdb2",
+              "lineage_key": "EYE-TRUMP-ROUTING-INDEX",
+              "path": "EYE/generated/EYE-TRUMP-ROUTING-INDEX.json",
+              "sha256": "39e503fa9ace96261d4af0baac9855b473f3b4c01fae4299281312e044aee98b",
+              "status": "DERIVATIVE_ADVISORY_ROUTING_INDEX"
+            }
+          ]
+        },
+        "lineage": {
+          "prior_candidate_id": "syn:430a3741f59e103ae6c5",
+          "source_ids": [
+            "obj:d816349e6c74f0e8fa16",
+            "obj:7232b2236989756efdb2"
+          ]
+        },
+        "mechanism": "Existing relation-machine: SOURCE_A -> Other / cross-project -> SOURCE_B. The synthesis proposes a bridge over that already observed topology, not a new fact.",
+        "next_steps": [
+          "Search for a counterexample to the proposed bridge.",
+          "Seek an independent source or target-local verifier before promotion.",
+          "If repeated without new evidence, fatigue this motif rather than increase confidence."
+        ],
+        "purpose": "Explore a candidate joint meaning that becomes visible only when JANUS-EYE-R3-RECEIPT / EYE R3 RECEIPT and janus.eye.trump_routing_index.v1 / EYE TRUMP ROUTING INDEX are considered together."
+      },
+      "pivot": {
+        "id": "surface:other",
+        "label": "Other / cross-project"
+      },
+      "signature": "2fe4859f132e4d174e20e6ee092d27716f32556c454fa818b75d762fb31c9e24",
+      "status": "CANDIDATE_AWAITING_CORROBORATION"
     }
   ],
   "created_this_run": [
-    "syn:456c826d673f7134d11f",
-    "syn:749cd1124fbc26f86125"
+    "syn:07e95098b91beeccb893",
+    "syn:103dabab75e6b998aed3"
   ],
-  "generated_at": "2026-11-29T17:58:25.762954+00:00",
+  "generated_at": "2026-11-30T00:28:07.160678+00:00",
   "laws": [
     "EXISTING_LINKS -> FOCUS -> COMPOSE -> CANDIDATE -> CORROBORATE",
     "SYNTHESIS != TRUTH",
@@ -8355,26 +8355,6 @@
     "no_forced_fill": true
   },
   "receipts": [
-    {
-      "attention_is_evidence": false,
-      "candidate_id": "syn:544e4eb8809ba6303101",
-      "created_at": "2026-11-05T20:05:52.755851+00:00",
-      "focus_key": "lineage:42020749197-1",
-      "schema": "janus.inaihr.semantic_synth_receipt.v2",
-      "signature": "83ab7bb67924ba6b7999997aab923425e58871be86723d0ebdae578cd0b5708e",
-      "source_commit": "fc7c9afaa4a1068cd2d07c9512b9f79bd59bcf09",
-      "verdict": "PRESERVED_CANDIDATE_ONLY"
-    },
-    {
-      "attention_is_evidence": false,
-      "candidate_id": "syn:ba296c826c78afdc77b8",
-      "created_at": "2026-11-05T20:05:52.755925+00:00",
-      "focus_key": "lineage:LATEST",
-      "schema": "janus.inaihr.semantic_synth_receipt.v2",
-      "signature": "8135950159afe0a8e9a1938b565fa0f9a7d11089082cca854bcfce8d4bf23768",
-      "source_commit": "fc7c9afaa4a1068cd2d07c9512b9f79bd59bcf09",
-      "verdict": "PRESERVED_CANDIDATE_ONLY"
-    },
     {
       "attention_is_evidence": false,
       "candidate_id": "syn:dd67d21ccb74bdb86ef9",
@@ -10914,6 +10894,26 @@
       "signature": "e0d1fe01132db9c95b8c18d90234b3120e93368a96236c9a77a0a9c0c5ee3a83",
       "source_commit": "31e4b49285bafd9d7f088a27a7c340dc65bc6076",
       "verdict": "PRESERVED_CANDIDATE_ONLY"
+    },
+    {
+      "attention_is_evidence": false,
+      "candidate_id": "syn:07e95098b91beeccb893",
+      "created_at": "2026-11-30T00:28:07.160390+00:00",
+      "focus_key": "path:registry/physics",
+      "schema": "janus.inaihr.semantic_synth_receipt.v2",
+      "signature": "3d1e72454607eefee78342b473ea8e3bf263b811733cf7ae6f82b73cff1882f6",
+      "source_commit": "31e4b49285bafd9d7f088a27a7c340dc65bc6076",
+      "verdict": "PRESERVED_CANDIDATE_ONLY"
+    },
+    {
+      "attention_is_evidence": false,
+      "candidate_id": "syn:103dabab75e6b998aed3",
+      "created_at": "2026-11-30T00:28:07.160662+00:00",
+      "focus_key": "pivot:surface:other",
+      "schema": "janus.inaihr.semantic_synth_receipt.v2",
+      "signature": "2fe4859f132e4d174e20e6ee092d27716f32556c454fa818b75d762fb31c9e24",
+      "source_commit": "31e4b49285bafd9d7f088a27a7c340dc65bc6076",
+      "verdict": "PRESERVED_CANDIDATE_ONLY"
     }
   ],
   "registry": {
@@ -10923,6 +10923,6 @@
     "source_commit": "31e4b49285bafd9d7f088a27a7c340dc65bc6076"
   },
   "schema": "janus.inaihr.semantic_evolution.v2",
-  "state_sha256": "963b4724db0f8231a05ed8f8aa8bab0749e422aec2f9c9da7e175433092f23a6",
+  "state_sha256": "9ad6e4d7dd2365bda6a57a674b15821c537f393cd8eb81a4919e8d7943962e31",
   "status": "ACTIVE_AUTONOMOUS_CANDIDATE_EVOLUTION"
 }
