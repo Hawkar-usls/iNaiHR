@@ -1,78 +1,13 @@
 {
   "attention": {
     "attention_weight_is_evidence_weight": false,
-    "focus_age": 2,
+    "focus_age": 3,
     "focus_key": "pivot:surface:other",
     "no_fixed_hypothesis_center": true,
     "policy": "MIGRATING_FOCUS_WITH_REPLAY_FATIGUE_AND_LINEAGE_DIVERSITY"
   },
   "candidate_count": 128,
   "candidates": [
-    {
-      "attention_score": 26.0,
-      "authority": {
-        "automatic_promotion": false,
-        "causal": false,
-        "mutation": false,
-        "proof": false,
-        "truth": false
-      },
-      "created_at": "2026-11-19T11:52:58.779222+00:00",
-      "depth": 1,
-      "focus_key": "pivot:surface:other",
-      "id": "syn:52078ec6b5f3619bb10e",
-      "kind": "SEMANTIC_CANDIDATE",
-      "label": "S1 · 14520361984 / JANUS COSMOS SETI R40N3 CROSSDAY KUSTO ↔ 14516701462 / JANUS COSMOS SETI R40N1 CROSSDAY 202",
-      "meaning": {
-        "boundaries": [
-          "SYNTHESIS != TRUTH",
-          "ATTENTION_WEIGHT != EVIDENCE_WEIGHT",
-          "GRAPH_DENSITY != EVIDENCE",
-          "CANDIDATE_EDGE != CAUSAL_EDGE",
-          "NO TARGET-LOCAL VERIFY => NO VERIFIED FIX"
-        ],
-        "evidence": {
-          "independent_replication_established": false,
-          "registry_source_commit": "7101726ad6fc69f07adbce6be17c79b79cc41417",
-          "source_records": [
-            {
-              "id": "obj:4a5e1eee29c13ca857df",
-              "lineage_key": "JANUS-COSMOS-SETI-R40N3-CROSSDAY-KUSTO",
-              "path": "data/JANUS-COSMOS-SETI-R40N3-CROSSDAY-KUSTO-2026-11-19.json",
-              "sha256": "85526b8bbfe3a9fc5f244d25941f695f422fba71ffbe3272f96413f42e639f7d",
-              "status": "PASS_BANK_PARITY_AND_CONDITIONAL_KUSTO__HOLD_ZERO_LOSS_CONTROL_BUDGET"
-            },
-            {
-              "id": "obj:6ff06ef926288203ccc9",
-              "lineage_key": "JANUS-COSMOS-SETI-R40N1-CROSSDAY",
-              "path": "data/JANUS-COSMOS-SETI-R40N1-CROSSDAY-2026-11-19.json",
-              "sha256": "ed406762687f371dd4fd30a15484d190fe553ca5724babc67a5bbd251178cbb6",
-              "status": "PASS_PARTIAL_CONTROLS__HOLD_KUSTO_AND_REPLAY"
-            }
-          ]
-        },
-        "lineage": {
-          "prior_candidate_id": null,
-          "source_ids": [
-            "obj:4a5e1eee29c13ca857df",
-            "obj:6ff06ef926288203ccc9"
-          ]
-        },
-        "mechanism": "Existing relation-machine: SOURCE_A -> Other / cross-project -> SOURCE_B. The synthesis proposes a bridge over that already observed topology, not a new fact.",
-        "next_steps": [
-          "Search for a counterexample to the proposed bridge.",
-          "Seek an independent source or target-local verifier before promotion.",
-          "If repeated without new evidence, fatigue this motif rather than increase confidence."
-        ],
-        "purpose": "Explore a candidate joint meaning that becomes visible only when 14520361984 / JANUS COSMOS SETI R40N3 CROSSDAY KUSTO and 14516701462 / JANUS COSMOS SETI R40N1 CROSSDAY 2026 are considered together."
-      },
-      "pivot": {
-        "id": "surface:other",
-        "label": "Other / cross-project"
-      },
-      "signature": "30866ad323f45a8aceeefc9bbcd739b26b40c0ba2315c1785ba9ff37e564cffd",
-      "status": "CANDIDATE_AWAITING_CORROBORATION"
-    },
     {
       "attention_score": 25.5,
       "authority": {
@@ -8327,15 +8262,77 @@
       },
       "signature": "2d24d5bd7260c7f30411ee2b0a2d898eb8563209e912370e6de4361822ae772e",
       "status": "CANDIDATE_AWAITING_CORROBORATION"
+    },
+    {
+      "attention_score": 25.0,
+      "authority": {
+        "automatic_promotion": false,
+        "causal": false,
+        "mutation": false,
+        "proof": false,
+        "truth": false
+      },
+      "created_at": "2026-12-05T08:02:45.867925+00:00",
+      "depth": 1,
+      "focus_key": "pivot:surface:other",
+      "id": "syn:41fb85e78cf12d7380e8",
+      "kind": "SEMANTIC_CANDIDATE",
+      "label": "S1 · JANUS-AUTODIDACT-R45-PREDICTIVE-METHOD-MEMORY- / JANUS AUTODIDACT R45 PR ↔ JANUS-AUTODIDACT-R45-PREDICTIV",
+      "meaning": {
+        "boundaries": [
+          "SYNTHESIS != TRUTH",
+          "ATTENTION_WEIGHT != EVIDENCE_WEIGHT",
+          "GRAPH_DENSITY != EVIDENCE",
+          "CANDIDATE_EDGE != CAUSAL_EDGE",
+          "NO TARGET-LOCAL VERIFY => NO VERIFIED FIX"
+        ],
+        "evidence": {
+          "independent_replication_established": false,
+          "registry_source_commit": "c10447e9ef7f6ade5906d3cfa6a1c9ba5f48a867",
+          "source_records": [
+            {
+              "id": "obj:d18a300bb6848ccb16f5",
+              "lineage_key": "JANUS-AUTODIDACT-R45-PREDICTIVE-METHOD-MEMORY-RESULT-20261204",
+              "path": "data/JANUS-AUTODIDACT-R45-PREDICTIVE-METHOD-MEMORY-RESULT-20261204.json",
+              "sha256": "0fa3279f29273b77fc846fd92c4cca3e8df374d8f58505f456213d7f4805b8c9",
+              "status": "R45_DURABLE_19_EVENTS__FOUR_REJECTED_ADAPTERS_SAVED__SYNTHETIC_FORECAST_UNSAFE_…"
+            },
+            {
+              "id": "obj:092a6973b5742fd0f8ce",
+              "lineage_key": "JANUS-AUTODIDACT-R45-PREDICTIVE-METHOD-MEMORY-20261204",
+              "path": "data/JANUS-AUTODIDACT-R45-PREDICTIVE-METHOD-MEMORY-20261204.json",
+              "sha256": "1a88bd245cac1e1345182690f982832ddd03aa8deb5ba0a104d1bdbcbd1438e3",
+              "status": "R45_PREDICTIVE_PILOT_ACTIVE__G3_FORECAST_HOLD__TITAN_RAW_HOLD"
+            }
+          ]
+        },
+        "lineage": {
+          "prior_candidate_id": null,
+          "source_ids": [
+            "obj:d18a300bb6848ccb16f5",
+            "obj:092a6973b5742fd0f8ce"
+          ]
+        },
+        "mechanism": "Existing relation-machine: SOURCE_A -> Other / cross-project -> SOURCE_B. The synthesis proposes a bridge over that already observed topology, not a new fact.",
+        "next_steps": [
+          "Search for a counterexample to the proposed bridge.",
+          "Seek an independent source or target-local verifier before promotion.",
+          "If repeated without new evidence, fatigue this motif rather than increase confidence."
+        ],
+        "purpose": "Explore a candidate joint meaning that becomes visible only when JANUS-AUTODIDACT-R45-PREDICTIVE-METHOD-MEMORY- / JANUS AUTODIDACT R45 PR and JANUS-AUTODIDACT-R45-PREDICTIVE-METHOD-MEMORY- / JANUS AUTODIDACT R45 PR are considered together."
+      },
+      "pivot": {
+        "id": "surface:other",
+        "label": "Other / cross-project"
+      },
+      "signature": "d6ea188e2c93d96dea6b126ede5eecf4a2d7e6ace0c3fd04d4ac2126d78a3dca",
+      "status": "CANDIDATE_AWAITING_CORROBORATION"
     }
   ],
   "created_this_run": [
-    "syn:30269721da37797ef04e",
-    "syn:5003e21f63cdd8724a21",
-    "syn:230de4066139277400f5",
-    "syn:1258c2a1b9f911a288f3"
+    "syn:41fb85e78cf12d7380e8"
   ],
-  "generated_at": "2026-12-04T22:36:36.955549+00:00",
+  "generated_at": "2026-12-05T08:02:45.868030+00:00",
   "laws": [
     "EXISTING_LINKS -> FOCUS -> COMPOSE -> CANDIDATE -> CORROBORATE",
     "SYNTHESIS != TRUTH",
@@ -8357,16 +8354,6 @@
     "no_forced_fill": true
   },
   "receipts": [
-    {
-      "attention_is_evidence": false,
-      "candidate_id": "syn:c02bb46ed1ceb018a08e",
-      "created_at": "2026-11-07T21:59:39.592699+00:00",
-      "focus_key": "path:data/autonomy_loop",
-      "schema": "janus.inaihr.semantic_synth_receipt.v2",
-      "signature": "412de62e69a3073c504cf4ff21b2eafe81d8a7a43f3c5ebf41575764137a73a6",
-      "source_commit": "bf49ce1ec91f7d99cd464f1756ed5f92bb6ef113",
-      "verdict": "PRESERVED_CANDIDATE_ONLY"
-    },
     {
       "attention_is_evidence": false,
       "candidate_id": "syn:712622ab702b8896922b",
@@ -10916,6 +10903,16 @@
       "signature": "2d24d5bd7260c7f30411ee2b0a2d898eb8563209e912370e6de4361822ae772e",
       "source_commit": "c10447e9ef7f6ade5906d3cfa6a1c9ba5f48a867",
       "verdict": "PRESERVED_CANDIDATE_ONLY"
+    },
+    {
+      "attention_is_evidence": false,
+      "candidate_id": "syn:41fb85e78cf12d7380e8",
+      "created_at": "2026-12-05T08:02:45.867925+00:00",
+      "focus_key": "pivot:surface:other",
+      "schema": "janus.inaihr.semantic_synth_receipt.v2",
+      "signature": "d6ea188e2c93d96dea6b126ede5eecf4a2d7e6ace0c3fd04d4ac2126d78a3dca",
+      "source_commit": "c10447e9ef7f6ade5906d3cfa6a1c9ba5f48a867",
+      "verdict": "PRESERVED_CANDIDATE_ONLY"
     }
   ],
   "registry": {
@@ -10925,6 +10922,6 @@
     "source_commit": "c10447e9ef7f6ade5906d3cfa6a1c9ba5f48a867"
   },
   "schema": "janus.inaihr.semantic_evolution.v2",
-  "state_sha256": "558e90790850a0fbd0a648178716f8e21f8989b1e57268a47bdaff8349b0307c",
+  "state_sha256": "18d58a28342233f62548e86accbaa01fdb084ca00fc714aa5a6c82b6b5b8e295",
   "status": "ACTIVE_AUTONOMOUS_CANDIDATE_EVOLUTION"
 }
