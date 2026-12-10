@@ -8,7 +8,6 @@ const STORAGE_KEY='inaihr_v2';
 const LEGACY_KEY='inaihr_v1';
 const PROVENANCE_KEY='inaihr_janus_synth_v1';
 const SESSION_GUARD='inaihr_janus_synth_reload_guard_v1';
-const DEFAULT_BACKEND='https://supperless-yoshiko-noneruditely.ngrok-free.dev';
 const AUTO_INTERVAL_MS=180000;
 const MAX_PROVENANCE=256;
 
@@ -104,25 +103,12 @@ function chooseMotif(graph,reg,memory){
  const remote=registryMotifs(reg,memory);return remote[0]||null;
 }
 
-function backendCandidates(){
- const out=[];try{const q=new URL(location.href).searchParams.get('backend');if(q)out.push(q.replace(/\/$/,''));}catch(_){ }
- try{const saved=localStorage.getItem('hrain_backend');if(saved)out.push(saved.replace(/\/$/,''));}catch(_){ }
- out.push(DEFAULT_BACKEND);return [...new Set(out)];
-}
-async function fetchTimeout(url,opts={},ms=9000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await fetch(url,{...opts,signal:c.signal});}finally{clearTimeout(t);}}
-function parseJsonText(text){const clean=String(text||'').replace(/```json|```/g,'').trim(),a=clean.indexOf('{'),b=clean.lastIndexOf('}');if(a<0||b<=a)throw new Error('NO_JSON_OBJECT');return JSON.parse(clean.slice(a,b+1));}
 async function remoteCompose(motif){
- const src=motif.sources.map((s,i)=>`${i+1}. ${s.label}`).join('\n');
- const prompt=`You are JANUS SYNTH, a candidate-only synthesis organ. Use the EXISTING graph motif below, not isolated keyword association. Build exactly ONE concise new concept that is useful only when the connected sources are considered together. Do not claim truth, proof, causality, authority, or scientific validation. Do not merely join the names.\n\nEXISTING MOTIF TYPE: ${motif.kind}\nSOURCE A/B:\n${src}\nEXISTING PIVOT/BRIDGE: ${motif.pivot.label}\n\nReturn JSON only: {"label":"2-9 word synthesis","bridge":"one short sentence describing what relation is being proposed","confidence":0.0}.`;
- let last=null;
- for(const base of backendCandidates()){
-  try{
-   const r=await fetchTimeout(base+'/api/hrain/sync',{method:'POST',headers:{'Content-Type':'application/json','ngrok-skip-browser-warning':'true'},body:JSON.stringify({text:prompt,client:'inaihr-janus-synth-v1'})});
-   if(!r.ok)throw new Error('HTTP_'+r.status);const payload=await r.json();const text=payload.text||payload.response||payload.output||payload.message||payload.result?.text;const obj=typeof text==='string'?parseJsonText(text):(payload.result&&typeof payload.result==='object'?payload.result:payload);
-   return {mode:'JANUS REMOTE SYNTH',result:obj};
-  }catch(e){last=e;}
- }
- throw last||new Error('NO_BACKEND');
+ if(motif.kind.startsWith('INAIHR_'))throw Error('NATIVE_LOCAL_MOTIF_NOT_PUBLISHED');
+ const feed=await JANUSNativeSynthUplink.load();
+ const match=JANUSNativeSynthUplink.pair(feed,motif.sources.map(s=>s.id));
+ if(!match)throw Error('NATIVE_NO_EXACT_MOTIF');
+ return {mode:'JANUS NATIVE RANKED',result:{label:match.label,bridge:match.bridge,confidence:0},native_receipt:{run:feed.run_id,checkpoint:feed.checkpoint_sha256,candidate_id:match.id}};
 }
 function fallbackCompose(motif){
  const a=clampLabel(motif.sources[0].label).split(/\s+/).slice(0,4).join(' '),b=clampLabel(motif.sources[1].label).split(/\s+/).slice(0,4).join(' ');
@@ -132,7 +118,7 @@ function verifyCandidate(bundle,motif,graph){
  const label=clampLabel(bundle?.result?.label),bridge=clampLabel(bundle?.result?.bridge);if(label.length<3||label.length>110)return null;
  const nl=norm(label);if(!nl||motif.sources.some(s=>norm(s.label)===nl)||norm(motif.pivot.label)===nl)return null;
  if(graph.nodes.some(n=>norm(n.label)===nl))return null;
- const c=Number(bundle?.result?.confidence);return {label,bridge:bridge||'Candidate composition of existing linked sources.',confidence:Number.isFinite(c)?Math.max(0,Math.min(1,c)):0,mode:bundle.mode};
+ const c=Number(bundle?.result?.confidence);return {label,bridge:bridge||'Candidate composition of existing linked sources.',confidence:Number.isFinite(c)?Math.max(0,Math.min(1,c)):0,mode:bundle.mode,native_receipt:bundle.native_receipt||null};
 }
 function ensureRegistryRef(graph,memory,source,index,total){
  const key=String(source.id),existing=memory.registryRefs[key];if(existing&&graph.nodes.some(n=>String(n.id)===String(existing)))return existing;
@@ -144,7 +130,7 @@ function materialize(graph,memory,motif,candidate){
  if(motif.kind.startsWith('INAIHR_'))anchors=motif.sources.map(s=>s.localId);
  else anchors=motif.sources.map((s,i)=>ensureRegistryRef(graph,memory,s,i,motif.sources.length));
  const anchorNodes=anchors.map(id=>graph.nodes.find(n=>String(n.id)===String(id))).filter(Boolean);const cx=anchorNodes.length?anchorNodes.reduce((z,n)=>z+(Number(n.x)||innerWidth/2),0)/anchorNodes.length:innerWidth/2;const cy=anchorNodes.length?anchorNodes.reduce((z,n)=>z+(Number(n.y)||innerHeight/2),0)/anchorNodes.length:innerHeight/2;
- const id=Date.now()+1000+Math.floor(Math.random()*1000);graph.nodes.push({id,label:`✦ ${candidate.label}`,x:cx+40,y:cy-40,isAI:true});
+ const id=Date.now()+1000+Math.floor(Math.random()*1000);graph.nodes.push({id,label:`✦ ${candidate.label}`,x:cx+40,y:cy-40,isAI:false,origin:'SYSTEM',nativeRanked:candidate.mode==='JANUS NATIVE RANKED'});
  for(const a of anchors){if(!graph.links.some(l=>pairKey(endpoint(l.source),endpoint(l.target))===pairKey(a,id)))graph.links.push({source:a,target:id});}
  const receipt={schema:'janus.inaihr.synth_receipt.v1',contract:CONTRACT,candidateId:id,createdAt:nowIso(),signature:motif.signature,motif,candidate,authority:{candidateOnly:true,registryMutation:false,proofAuthority:false,truthAuthority:false,automaticPromotion:false},law:'EXISTING_LINKS -> COMPOSE -> STRUCTURAL_VERIFY -> LOCAL_CANDIDATE; SYNTHESIS != TRUTH'};
  memory.receipts.push(receipt);memory.lastRegistrySourceCommit=motif.registrySourceCommit||memory.lastRegistrySourceCommit||null;writeGraph(graph);writeMemory(memory);return receipt;
