@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),u=require('../janus-native-uplink.js');
+const now=Date.now(),candidate={id:'syn:'+'a'.repeat(20),label:'Candidate',bridge:'Hypothesis',native_nll:1,source_ids:['obj:1','obj:2'],source_labels:['First','Second'],authority:false};
+const feed={schema:'janus.inaihr.native_uplink.v1',status:'READY_NATIVE_RANKED',authority_delta:0,paid_calls:0,production_promoted:false,native_commit:'a'.repeat(40),checkpoint_sha256:'b'.repeat(64),source_state_sha256:'c'.repeat(64),generated_at:new Date(now).toISOString(),candidates:[candidate]};
+assert.equal(u.validate(feed,now),feed);
+assert.equal(u.pair(feed,['obj:2','obj:1']),candidate);
+assert.equal(u.pair(feed,['obj:2','obj:3']),null);
+assert.equal(u.related(feed,'First').length,1);
+assert.equal(u.related(feed,'unknown').length,0);
+for(const change of [{authority_delta:1},{paid_calls:1},{production_promoted:true},{generated_at:new Date(now-13*3600000).toISOString()},{status:'HOLD'}])assert.throws(()=>u.validate({...feed,...change},now));
+assert.throws(()=>u.validate({...feed,candidates:[{...candidate,authority:true}]},now));
+console.log('JANUS_NATIVE_UPLINK_TESTS=PASS');

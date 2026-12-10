@@ -54,7 +54,6 @@ header a{pointer-events:auto;text-decoration:none;color:rgba(255,255,255,.42);fo
 (() => {
 'use strict';
 
-const DEFAULT_BACKEND='https://supperless-yoshiko-noneruditely.ngrok-free.dev';
 const STORAGE_KEY='inaihr_v2';
 const LEGACY_KEY='inaihr_v1';
 const PHYS={linkDist:innerWidth<768?95:145,charge:innerWidth<768?-320:-470};
@@ -153,38 +152,12 @@ function openRename(isNew){
 function saveRename(){const inp=document.getElementById('rename-input');if(selectedNode&&inp.value.trim())selectedNode.label=inp.value.trim();document.getElementById('rename-modal').style.display='none';updateTopology();saveData();}
 document.getElementById('rename-ok').onclick=saveRename;document.getElementById('rename-cancel').onclick=()=>document.getElementById('rename-modal').style.display='none';document.getElementById('rename-input').addEventListener('keydown',e=>{if(e.key==='Enter')saveRename();});
 
-function backendCandidates(){
- const q=new URLSearchParams(location.search).get('backend');
- const saved=localStorage.getItem('inaihr_backend_url');
- return [...new Set([q,saved,DEFAULT_BACKEND].filter(Boolean).map(x=>x.replace(/\/+$/,'')))];
-}
-async function fetchWithTimeout(url,opts,ms=8500){
- const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),ms);
- try{return await fetch(url,{...opts,signal:ctrl.signal});}finally{clearTimeout(timer);}
-}
-function extractRemoteJSON(data){
- let text='';
- if(data&&Array.isArray(data.candidates))text=data.candidates?.[0]?.content?.parts?.[0]?.text||'';
- else if(typeof data?.text==='string')text=data.text;
- else if(typeof data?.response==='string')text=data.response;
- if(!text)throw new Error('AI payload missing text');
- const clean=text.replace(/```json|```/g,'').trim();
- const a=clean.indexOf('{'),b=clean.lastIndexOf('}');
- return JSON.parse(a>=0&&b>a?clean.slice(a,b+1):clean);
-}
+// /api/hrain/sync is retired here; no arbitrary remote POST or provider keys.
 async function remoteSynthesis(label){
- const prompt=`Generate exactly 4 concise related concepts for "${label}". Return JSON only: {"selfEmoji":"🧠","related":[{"text":"Concept","emoji":"💭"}]}.`;
- let lastErr=null;
- for(const base of backendCandidates()){
-  try{
-   const r=await fetchWithTimeout(base+'/api/hrain/sync',{method:'POST',headers:{'Content-Type':'application/json','ngrok-skip-browser-warning':'true'},body:JSON.stringify({text:prompt,client:'inaihr-v2'})});
-   if(!r.ok)throw new Error('HTTP '+r.status);
-   const parsed=extractRemoteJSON(await r.json());
-   if(!Array.isArray(parsed.related)||!parsed.related.length)throw new Error('No related concepts');
-   return {mode:'REMOTE AI',result:parsed};
-  }catch(e){lastErr=e;}
- }
- throw lastErr||new Error('No AI backend');
+ const feed=await JANUSNativeSynthUplink.load();
+ const matches=JANUSNativeSynthUplink.related(feed,label);
+ if(!matches.length)throw Error('NATIVE_NO_EXACT_MATCH');
+ return {mode:'JANUS NATIVE RANKED',result:{selfEmoji:'◇',related:matches.map(x=>({text:x.label,emoji:'✦'}))}};
 }
 
 function localFallback(label){
@@ -208,7 +181,7 @@ async function synth(){
  if(result.selfEmoji&&!/^\p{Extended_Pictographic}/u.test(selectedNode.label))selectedNode.label=`${result.selfEmoji} ${selectedNode.label}`;
  const related=result.related.slice(0,4);
  const step=Math.PI*2/Math.max(1,related.length);
- related.forEach((c,i)=>{const angle=i*step+Math.random()*.3,dist=125;const n={id:Date.now()+i,label:`${c.emoji||'◇'} ${c.text||'Concept'}`,x:selectedNode.x+Math.cos(angle)*dist,y:selectedNode.y+Math.sin(angle)*dist,isAI:mode==='REMOTE AI'};nodes.push(n);links.push({source:selectedNode.id,target:n.id});setTimeout(()=>animateImpulse(selectedNode,n),i*170);});
+ related.forEach((c,i)=>{const angle=i*step+Math.random()*.3,dist=125;const n={id:Date.now()+i,label:`${c.emoji||'◇'} ${c.text||'Concept'}`,x:selectedNode.x+Math.cos(angle)*dist,y:selectedNode.y+Math.sin(angle)*dist,isAI:false,origin:'SYSTEM',nativeRanked:mode==='JANUS NATIVE RANKED'};nodes.push(n);links.push({source:selectedNode.id,target:n.id});setTimeout(()=>animateImpulse(selectedNode,n),i*170);});
  updateTopology();saveData();showMsg(`${mode} · ${related.length} NODES`);
  btn.disabled=false;btn.classList.remove('loading');btn.textContent='SYNTH';
 }
@@ -233,6 +206,7 @@ addEventListener('resize',()=>{width=innerWidth;height=innerHeight;sim.force('x'
 updateControls();updateTopology();
 })();
 </script>
+<script src="./janus-native-uplink.js"></script>
 <script src="./janus-synth-organ.js"></script>
 <script src="./assets/janus-explicit-links.js" defer></script>
 <script src="./assets/janus-native-atlas.js" defer></script>

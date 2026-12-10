@@ -1,0 +1,76 @@
+name: iNaiHR JANUS native graph uplink R1
+on:
+  push:
+    branches: ['main','feature/janus-native-synth-uplink-r1']
+    paths: ['tools/janus_native_graph_uplink.py','janus-native-uplink.js','.github/workflows/inaihr-native-graph-uplink.yml']
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: inaihr-native-uplink
+  cancel-in-progress: false
+jobs:
+  infer:
+    if: github.repository == 'Hawkar-usls/iNaiHR' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: d1628730a7bb5cd3dcc4fa654e64d5bde4b0cebf
+          path: inputs/demiurge
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: ./inputs/demiurge/.github/actions/key-cpu-runtime
+      - name: Run native weights on public graph proposals
+        env:
+          PYTHONPATH: inputs/demiurge
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: python tools/janus_native_graph_uplink.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify browser contract on actual feed
+        run: |
+          node tests/test-janus-native-uplink.js
+          node -e 'const u=require("./janus-native-uplink.js");const f=require("./janus-synth/state/JANUS_NATIVE_UPLINK_LATEST.json");u.validate(f);console.log("NATIVE_FEED_BROWSER_VALIDATED",f.candidates.length)'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-uplink-${{ github.run_id }}-${{ github.run_attempt }}
+          path: janus-synth/state/JANUS_NATIVE_UPLINK_LATEST.json
+          if-no-files-found: error
+          retention-days: 30
+  publish:
+    needs: infer
+    if: github.ref == 'refs/heads/main' && github.repository == 'Hawkar-usls/iNaiHR'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-uplink-${{ github.run_id }}-${{ github.run_attempt }}
+          path: janus-synth/state
+      - name: Publish only validated native candidate feed
+        run: |
+          set -euo pipefail
+          node -e 'const u=require("./janus-native-uplink.js");u.validate(require("./janus-synth/state/JANUS_NATIVE_UPLINK_LATEST.json"))'
+          git config user.name janus-native-uplink
+          git config user.email janus-native-uplink@users.noreply.github.com
+          git add -- janus-synth/state/JANUS_NATIVE_UPLINK_LATEST.json
+          git diff --cached --quiet && exit 0
+          git commit -m "JANUS native graph candidate feed $GITHUB_RUN_ID"
+          git push origin HEAD:main

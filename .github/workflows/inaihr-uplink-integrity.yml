@@ -4,12 +4,16 @@ on:
   push:
     paths:
       - 'index.html'
+      - 'janus-native-uplink.js'
+      - 'janus-synth-organ.js'
       - 'README.md'
       - 'PROJECT_STATUS.json'
       - '.github/workflows/inaihr-uplink-integrity.yml'
   pull_request:
     paths:
       - 'index.html'
+      - 'janus-native-uplink.js'
+      - 'janus-synth-organ.js'
       - 'README.md'
       - 'PROJECT_STATUS.json'
       - '.github/workflows/inaihr-uplink-integrity.yml'
@@ -35,14 +39,13 @@ jobs:
 
           required = [
               'LOCAL SEMANTIC FALLBACK',
-              'REMOTE AI',
-              '/api/hrain/sync',
+              'JANUS NATIVE RANKED',
+              'janus-native-uplink.js',
               'CLEAR LOCAL DESK',
               'LOCAL DESK CLEARED · REGISTRY UNTOUCHED',
               'LOCAL WORKSPACE != JANUS REGISTRY',
               'https://hawkar-usls.github.io/janus-meta-registry/',
               'https://hawkar-usls.github.io/Hrain/janus.html',
-              'fetchWithTimeout',
               'remoteSynthesis',
               'localFallback',
           ]
@@ -77,9 +80,18 @@ jobs:
 
           print('INAIHR_PUBLIC_SECRET_SCAN=PASS')
           print('INAIHR_DIRECT_PROVIDER_CALL=ABSENT')
-          print('INAIHR_REMOTE_UPLINK=BACKEND_ONLY')
+          organ=Path('janus-synth-organ.js').read_text()
+          uplink=Path('janus-native-uplink.js').read_text()
+          for s in (html,organ,uplink):
+              assert 'ngrok-free.dev' not in s
+              assert 'backendCandidates(' not in s
+          assert "method:'GET'" in uplink and "credentials:'omit'" in uplink
+          print('INAIHR_UPLINK=FIXED_JANUS_CLOUD_READ_ONLY')
           print('INAIHR_LOCAL_FALLBACK=PRESENT')
           print('INAIHR_LOCAL_DELETE_BOUNDARY=PASS')
           print('INAIHR_REGISTRY_MUTATION_CHANNEL=ABSENT')
           PY
           node --check /tmp/inaihr-inline.js
+          node --check janus-synth-organ.js
+          node --check janus-native-uplink.js
+          node tests/test-janus-native-uplink.js
