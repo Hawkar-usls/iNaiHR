@@ -2,77 +2,12 @@
   "attention": {
     "attention_weight_is_evidence_weight": false,
     "focus_age": 1,
-    "focus_key": "path:data/witness_importer",
+    "focus_key": "pivot:surface:other",
     "no_fixed_hypothesis_center": true,
     "policy": "MIGRATING_FOCUS_WITH_REPLAY_FATIGUE_AND_LINEAGE_DIVERSITY"
   },
   "candidate_count": 128,
   "candidates": [
-    {
-      "attention_score": 26.0,
-      "authority": {
-        "automatic_promotion": false,
-        "causal": false,
-        "mutation": false,
-        "proof": false,
-        "truth": false
-      },
-      "created_at": "2026-12-22T02:44:31.089213+00:00",
-      "depth": 4,
-      "focus_key": "path:data/daddy_keymaster_db",
-      "id": "syn:160aceaeb22405553f23",
-      "kind": "SEMANTIC_CANDIDATE",
-      "label": "S4 · janus.meta_registry.keymaster_db_latest.v1 / LATEST ↔ janus.meta_registry.keymaster_db_snapshot.v1 / 4c00",
-      "meaning": {
-        "boundaries": [
-          "SYNTHESIS != TRUTH",
-          "ATTENTION_WEIGHT != EVIDENCE_WEIGHT",
-          "GRAPH_DENSITY != EVIDENCE",
-          "CANDIDATE_EDGE != CAUSAL_EDGE",
-          "NO TARGET-LOCAL VERIFY => NO VERIFIED FIX"
-        ],
-        "evidence": {
-          "independent_replication_established": false,
-          "registry_source_commit": "ca8494aa1718154cfaae03d1c387c1eb13512d7f",
-          "source_records": [
-            {
-              "id": "obj:93ddc185dd5d288d2fb6",
-              "lineage_key": "LATEST",
-              "path": "data/daddy_keymaster_db/LATEST.json",
-              "sha256": "1d1f04781c695eb1118c68e1165203bcd07347ad0defbb563d36f72ab1359bff",
-              "status": "SOURCE_VERIFIED"
-            },
-            {
-              "id": "obj:4b04d1601ff1403458e1",
-              "lineage_key": "4C00F70B5EAFAD1044246BCF0D796AA799F04C9C",
-              "path": "data/daddy_keymaster_db/snapshots/4c00f70b5eafad1044246bcf0d796aa799f04c9c.json",
-              "sha256": "7416ce8b747eb332605368eac2aa1cdce237a2710e6c202eba7e073790039c66",
-              "status": "VERIFIED_READONLY_COPY_NOT_EXECUTION_AUTHORITY"
-            }
-          ]
-        },
-        "lineage": {
-          "prior_candidate_id": "syn:ae32c3c16b9cac9ac0fe",
-          "source_ids": [
-            "obj:93ddc185dd5d288d2fb6",
-            "obj:4b04d1601ff1403458e1"
-          ]
-        },
-        "mechanism": "Existing relation-machine: SOURCE_A -> Other / cross-project -> SOURCE_B. The synthesis proposes a bridge over that already observed topology, not a new fact.",
-        "next_steps": [
-          "Search for a counterexample to the proposed bridge.",
-          "Seek an independent source or target-local verifier before promotion.",
-          "If repeated without new evidence, fatigue this motif rather than increase confidence."
-        ],
-        "purpose": "Explore a candidate joint meaning that becomes visible only when janus.meta_registry.keymaster_db_latest.v1 / LATEST and janus.meta_registry.keymaster_db_snapshot.v1 / 4c00f70b5eafad1044246bcf0 are considered together."
-      },
-      "pivot": {
-        "id": "surface:other",
-        "label": "Other / cross-project"
-      },
-      "signature": "38d1094b21c09bb5f729e93a679a09c37f931cee61391c9458095862f9a7f3bb",
-      "status": "CANDIDATE_AWAITING_CORROBORATION"
-    },
     {
       "attention_score": 25.5,
       "authority": {
@@ -8327,15 +8262,77 @@
       },
       "signature": "9b861109fd21557d49c94c3f417c34ff754fe73872d4f91d448108a4d3547c3c",
       "status": "CANDIDATE_AWAITING_CORROBORATION"
+    },
+    {
+      "attention_score": 30.5,
+      "authority": {
+        "automatic_promotion": false,
+        "causal": false,
+        "mutation": false,
+        "proof": false,
+        "truth": false
+      },
+      "created_at": "2027-01-02T16:25:56.001027+00:00",
+      "depth": 1,
+      "focus_key": "pivot:surface:other",
+      "id": "syn:9d1858ab4327d34b2070",
+      "kind": "SEMANTIC_CANDIDATE",
+      "label": "S1 · JANUS_META_NIMB_R2_CEM_EXAM_RECEIPT_V1 / NIMB CODE LUMINESCENCE R2 CEM I ↔ JANUS_META_NIMB_R2_AEM_EXAM_RE",
+      "meaning": {
+        "boundaries": [
+          "SYNTHESIS != TRUTH",
+          "ATTENTION_WEIGHT != EVIDENCE_WEIGHT",
+          "GRAPH_DENSITY != EVIDENCE",
+          "CANDIDATE_EDGE != CAUSAL_EDGE",
+          "NO TARGET-LOCAL VERIFY => NO VERIFIED FIX"
+        ],
+        "evidence": {
+          "independent_replication_established": false,
+          "registry_source_commit": "85af20fee78f5e33fe316d13981851abaa066d7d",
+          "source_records": [
+            {
+              "id": "obj:809ae0668944f30e5f86",
+              "lineage_key": "NIMB-CODE-LUMINESCENCE-R2-CEM-INDEPENDENT-EXAM-20270102",
+              "path": "data/NIMB_CODE_LUMINESCENCE_R2_CEM_INDEPENDENT_EXAM_20270102.json",
+              "sha256": "9b2fd2d6b594d30ca8f83d51b22e36effdb146d801a23f0f78f8a3506409dfd2",
+              "status": "HOLD_CEM_NO_ELIGIBLE_CONDITIONAL_CORRECTION"
+            },
+            {
+              "id": "obj:4d54991fd110aa500df1",
+              "lineage_key": "NIMB-CODE-LUMINESCENCE-R2-AEM-INDEPENDENT-EXAM-20270102",
+              "path": "data/NIMB_CODE_LUMINESCENCE_R2_AEM_INDEPENDENT_EXAM_20270102.json",
+              "sha256": "e77de6d0913991875e3ad69dab77d17bb03b25c0a60b05d34d6168e56e6a927d",
+              "status": "HOLD_AEM_ABSTAINED_NO_ADVANTAGE"
+            }
+          ]
+        },
+        "lineage": {
+          "prior_candidate_id": null,
+          "source_ids": [
+            "obj:809ae0668944f30e5f86",
+            "obj:4d54991fd110aa500df1"
+          ]
+        },
+        "mechanism": "Existing relation-machine: SOURCE_A -> Other / cross-project -> SOURCE_B. The synthesis proposes a bridge over that already observed topology, not a new fact.",
+        "next_steps": [
+          "Search for a counterexample to the proposed bridge.",
+          "Seek an independent source or target-local verifier before promotion.",
+          "If repeated without new evidence, fatigue this motif rather than increase confidence."
+        ],
+        "purpose": "Explore a candidate joint meaning that becomes visible only when JANUS_META_NIMB_R2_CEM_EXAM_RECEIPT_V1 / NIMB CODE LUMINESCENCE R2 CEM I and JANUS_META_NIMB_R2_AEM_EXAM_RECEIPT_V1 / NIMB CODE LUMINESCENCE R2 AEM I are considered together."
+      },
+      "pivot": {
+        "id": "surface:other",
+        "label": "Other / cross-project"
+      },
+      "signature": "4515eea31b23bbce5f0c06f0a06cbe68bd1ed58e5e9381812d0cb135e016ec5c",
+      "status": "CANDIDATE_AWAITING_CORROBORATION"
     }
   ],
   "created_this_run": [
-    "syn:78c5dffa8e1249e165fd",
-    "syn:a28e728a6ccc4433356c",
-    "syn:4a2168cee3645765cda1",
-    "syn:71e3a76a3c63976f1e7e"
+    "syn:9d1858ab4327d34b2070"
   ],
-  "generated_at": "2027-01-02T06:47:08.084491+00:00",
+  "generated_at": "2027-01-02T16:25:56.001067+00:00",
   "laws": [
     "EXISTING_LINKS -> FOCUS -> COMPOSE -> CANDIDATE -> CORROBORATE",
     "SYNTHESIS != TRUTH",
@@ -8357,16 +8354,6 @@
     "no_forced_fill": true
   },
   "receipts": [
-    {
-      "attention_is_evidence": false,
-      "candidate_id": "syn:25b7cec49e936b1f04b3",
-      "created_at": "2026-12-06T17:59:42.848450+00:00",
-      "focus_key": "lineage:436BE752633CE8FE80727A92FC91A4D340B7F1A71D2143FA07CAD304AC93E683",
-      "schema": "janus.inaihr.semantic_synth_receipt.v2",
-      "signature": "0b5e63936a900d813434edd3c0828cdf49ba4fa5f60c11339c260f867c845fbf",
-      "source_commit": "a1f7082474d96ff1b97d5901acbf5dcd011c091d",
-      "verdict": "PRESERVED_CANDIDATE_ONLY"
-    },
     {
       "attention_is_evidence": false,
       "candidate_id": "syn:8b7b9601abff3d2c5db2",
@@ -10916,15 +10903,25 @@
       "signature": "9b861109fd21557d49c94c3f417c34ff754fe73872d4f91d448108a4d3547c3c",
       "source_commit": "66a8c4f359280d264fa830613434715a69bd668b",
       "verdict": "PRESERVED_CANDIDATE_ONLY"
+    },
+    {
+      "attention_is_evidence": false,
+      "candidate_id": "syn:9d1858ab4327d34b2070",
+      "created_at": "2027-01-02T16:25:56.001027+00:00",
+      "focus_key": "pivot:surface:other",
+      "schema": "janus.inaihr.semantic_synth_receipt.v2",
+      "signature": "4515eea31b23bbce5f0c06f0a06cbe68bd1ed58e5e9381812d0cb135e016ec5c",
+      "source_commit": "85af20fee78f5e33fe316d13981851abaa066d7d",
+      "verdict": "PRESERVED_CANDIDATE_ONLY"
     }
   ],
   "registry": {
-    "link_count": 148,
-    "node_count": 149,
+    "link_count": 137,
+    "node_count": 138,
     "repository": "Hawkar-usls/janus-meta-registry",
-    "source_commit": "66a8c4f359280d264fa830613434715a69bd668b"
+    "source_commit": "85af20fee78f5e33fe316d13981851abaa066d7d"
   },
   "schema": "janus.inaihr.semantic_evolution.v2",
-  "state_sha256": "d83a6e6baf344d2a1427dc51094797740181ea5f11d997351378dadf8cb66384",
+  "state_sha256": "3040cfd4704e9c5e5a803fa2fd755411f62fd0a9f42927fcdf1f33a776f56040",
   "status": "ACTIVE_AUTONOMOUS_CANDIDATE_EVOLUTION"
 }
